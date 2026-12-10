@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈嘉禾 · 高级后端开发工程师 · 简历</title>
+<!--
+  单文件简历，无外部依赖，双击即可打开。共 3 张 A4，每页内容固定，不会跨页截断。
+  本文件由 resume-builder-skill 渲染生成。请勿直接编辑；改 examples/*.data.json 后重新渲染。
+  导出 PDF：点「导出 PDF」→ 目标选「另存为 PDF」，纸张 A4，边距「无」，勾选「背景图形」。
+-->
+<style>
+@page { size: A4; margin: 0; }
+:root{
+  --accent:#0e7a86; --accent-ink:#0a5f69; --accent-line:rgba(14,122,134,.24); --accent-soft:#ecf5f5;
+  --ink:#1b2733; --ink2:#3a4753; --muted:#6a7782; --faint:#9ba7b0;
+  --line:#dfe5e9; --soft:#f3f6f7; --sec-bg:#e9edf0; --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{
+  margin:0;padding:26px 0 60px;background:#e9edef;color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+b{color:var(--ink);font-weight:600;}
+.toolbar{width:794px;max-width:calc(100% - 32px);margin:0 auto 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.toolbar .hint{margin-right:auto;font-size:12px;color:#5f6c76;}
+.btn{appearance:none;background:#fff;border:1px solid #c9d1d6;color:var(--ink);padding:6px 18px;border-radius:3px;font-family:inherit;font-size:12.5px;cursor:pointer;}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink);}
+
+/* ---------- 纸张 ---------- */
+.page{
+  width:210mm;height:296mm;margin:0 auto 18px;padding:7mm 12mm 5mm;
+  background:#fff;box-shadow:0 1px 4px rgba(20,30,40,.12);
+  position:relative;display:flex;flex-direction:column;
+}
+.foil{margin-top:auto;padding-top:6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:10px;color:var(--faint);letter-spacing:.06em;}
+
+/* ---------- 报头：左右结构 ---------- */
+.mast{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;padding-bottom:7px;border-bottom:2px solid var(--ink);}
+.mast-l .name-row{display:flex;align-items:baseline;gap:16px;}
+.name{font-size:36px;line-height:1;font-weight:700;letter-spacing:.12em;margin:0;}
+.name-en{font-size:11px;font-weight:500;letter-spacing:.3em;color:var(--faint);}
+.title{font-size:16px;font-weight:600;color:var(--accent);letter-spacing:.03em;margin:6px 0 0;}
+.sum{font-size:11.5px;line-height:1.5;color:var(--ink2);margin:4px 0 0;}
+.facts{list-style:none;margin:3px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:3px;font-size:11px;color:var(--ink2);text-align:right;}
+.facts li{display:flex;gap:8px;align-items:baseline;justify-content:flex-end;white-space:nowrap;}
+.facts .k{font-size:10.5px;color:var(--faint);letter-spacing:.06em;}
+.facts a{color:var(--accent-ink);text-decoration:none;border-bottom:1px dotted var(--accent-line);}
+
+/* ---------- 定位 ---------- */
+.pos{display:grid;grid-template-columns:auto 1fr;gap:14px;margin-top:8px;padding:7px 15px;background:var(--accent-soft);border-left:3px solid var(--accent);}
+.pos .k{font-size:13px;font-weight:700;color:var(--accent-ink);white-space:nowrap;line-height:1.55;}
+.pos .lead{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.55;}
+.pos .lead b{color:var(--accent-ink);}
+.pos .sub{margin:2px 0 0;font-size:11.3px;line-height:1.5;color:var(--ink2);}
+
+/* ---------- 区块 ---------- */
+.sec{margin-top:8px;}
+.sec-h{display:flex;align-items:baseline;gap:9px;margin-bottom:6px;padding:4px 10px;background:var(--sec-bg);border-left:3px solid var(--accent);}
+.sec-h .no{font-size:13.5px;font-weight:700;color:var(--accent-ink);white-space:nowrap;}
+.sec-h h2{font-size:15px;font-weight:700;letter-spacing:.06em;margin:0;line-height:1.3;}
+.sec-h .en{font-size:10px;font-weight:500;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
+.sec-h .rule{flex:1;height:1px;background:var(--accent-line);align-self:center;}
+
+/* ---------- 核心优势：上下单列 ---------- */
+.str{display:grid;grid-template-columns:24px 1fr;gap:7px;padding:1px 0;}
+.str+.str{border-top:1px solid var(--soft);}
+.str .idx{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);line-height:1.5;}
+.str .t{display:block;font-size:12.6px;font-weight:700;line-height:1.45;}
+.str .t span{color:var(--muted);font-weight:400;font-size:11.5px;}
+.str p{display:block;margin:1px 0 0;font-size:11.8px;line-height:1.45;color:var(--ink2);}
+.str p b{color:var(--ink);}
+
+/* ---------- 技术能力：紧凑 ---------- */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:3px 22px;}
+.skill{display:grid;grid-template-columns:66px 1fr;gap:8px;align-items:start;padding:1px 0;}
+.skill .k{font-size:11.5px;font-weight:600;padding-top:2px;color:var(--ink);}
+.chips{display:flex;flex-wrap:wrap;gap:3px;}
+.chip{font-size:11px;line-height:1.3;color:var(--ink2);background:var(--soft);border-radius:2px;padding:2px 5px;white-space:nowrap;}
+.chip.key{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;}
+
+/* ---------- 工作经历：简短 ---------- */
+.job{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:1px 0;}
+.job+.job{border-top:1px solid var(--soft);}
+.job .jd{font-family:var(--mono);font-size:10.5px;color:var(--muted);padding-top:2px;white-space:nowrap;}
+.job .co{font-size:12.8px;font-weight:700;}
+.job .role{font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:2px;padding:0 6px;margin-left:7px;white-space:nowrap;}
+.job p{margin:1px 0 0;font-size:12px;line-height:1.45;color:var(--ink2);}
+
+/* ---------- 关键成果：数字格 ---------- */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.metric{background:var(--soft);border-top:2px solid var(--accent);padding:2px 9px 3px;}
+.metric .v{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1;letter-spacing:-.04em;}
+.metric .v small{font-size:12px;font-weight:600;color:var(--accent);margin-left:2px;letter-spacing:0;}
+.metric .k{font-size:11.5px;font-weight:600;margin-top:2px;}
+.metric .s{font-size:10px;line-height:1.35;color:var(--muted);margin-top:1px;}
+
+/* ---------- 项目卡片 ---------- */
+.proj{border:1px solid var(--line);border-radius:5px;padding:9px 14px;margin-top:10px;}
+.proj:first-of-type{margin-top:0;}
+.ph{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.ph .no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);}
+.pn{font-size:15px;font-weight:700;}
+.ps{font-size:12.5px;color:var(--muted);}
+.ph .role{font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:2px;padding:0 6px;white-space:nowrap;}
+.ph .pd{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap;}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;margin:6px 0 0;}
+.spec>div{display:grid;grid-template-columns:50px 1fr;gap:7px;font-size:11.5px;line-height:1.45;}
+.spec .wide{grid-column:1/-1;}
+.spec dt{color:var(--faint);font-size:11px;padding-top:1px;}
+.spec dd{margin:0;color:var(--ink2);}
+.spec a{color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--faint);}
+ul.b{list-style:none;margin:7px 0 0;padding:0;}
+ul.b li{position:relative;padding-left:14px;font-size:12.3px;line-height:1.46;color:var(--ink2);}
+ul.b li+li{margin-top:1px;}
+ul.b li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--accent);}
+ul.b b{color:var(--ink);font-weight:600;}
+.res{display:grid;grid-template-columns:38px 1fr;gap:8px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);}
+.res .tag{font-size:11px;font-weight:700;color:var(--accent-ink);padding-top:2px;white-space:nowrap;}
+.res p{margin:0;font-size:11.6px;line-height:1.5;color:var(--ink2);}
+/* 成果：✓ 排列式 */
+.res-list{list-style:none;margin:0;padding:0;}
+.res-list li{position:relative;padding-left:15px;font-size:11.7px;line-height:1.5;color:var(--ink2);}
+.res-list li+li{margin-top:2px;}
+.res-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700;font-size:11px;}
+.res-list b{color:var(--ink);font-weight:600;}
+.nb{font-family:var(--mono);font-weight:600;color:var(--accent-ink);font-size:.96em;}
+.sep{color:var(--faint);margin:0 5px;}
+.proj.lite{padding:6px 11px;margin-top:6px;}
+.proj.lite ul.b{margin-top:5px;}
+.proj.lite ul.b li{font-size:12px;line-height:1.42;}
+.proj.lite ul.b li+li{margin-top:1px;}
+.proj.lite .res{margin-top:5px;padding-top:4px;}
+.proj.lite .res-list li{font-size:11.4px;line-height:1.42;}
+.proj.lite .res-list li+li{margin-top:1px;}
+.proj.lite .res p{font-size:11.5px;}
+.edu{display:flex;align-items:baseline;gap:12px;padding:3px 0;font-size:13px;}
+.edu .d{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;}
+.edu .s{font-weight:700;}
+.edu .m{color:var(--ink2);font-size:12.5px;}
+
+@media print{
+  html,body{background:#fff;}
+  body{padding:0;}
+  .toolbar{display:none !important;}
+  #stage{zoom:1 !important;}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always;}
+  .page:last-child{break-after:auto;page-break-after:auto;}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="hint">共 3 页 A4。导出 PDF：目标选「另存为 PDF」，纸张 A4，边距「无」，勾选「背景图形」。</span>
+  <button class="btn" onclick="window.print()">导出 PDF</button>
+</div>
+
+<main id="stage">
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <header class="mast">
+    <div class="mast-l">
+      <div class="name-row"><h1 class="name">陈嘉禾</h1><span class="name-en">CHEN JIAHE</span></div>
+      <p class="title">高级后端开发工程师 · 高并发系统</p>
+      <p class="sum">7 年后端研发经验（5 年业务开发 + 2 年架构治理）<span class="sep">·</span>本科 / 软件工程</p>
+    </div>
+    <ul class="facts">
+<li><span class="k">电话</span>139 0000 0000</li><li><span class="k">邮箱</span>demo@example.com</li><li><span class="k">GitHub</span><a href="https://github.com/demo">github.com/demo</a></li><li><span class="k">城市</span>杭州 · 随时到岗 · 面议</li><li><span class="k">信息</span>男 · 29 岁</li>
+    </ul>
+  </header>
+
+  <div class="pos">
+    <span class="k">定位</span>
+    <div>
+      <p class="lead">能<b>独立负责高并发交易系统的稳定性</b> —— 从架构设计到容量治理，端到端闭环。</p>
+      <p class="sub">7 年后端研发 <span class="sep">·</span> Java / Go 开发 <span class="sep">·</span> 交易 / 库存 / 结算系统自建 <span class="sep">·</span> 微服务与稳定性治理</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">一</span><h2>核心优势</h2><span class="en">Core Strengths</span><span class="rule"></span></div>
+    <div class="str"><span class="idx">01</span><div><div class="t">后端研发与 0→1 体系建设 <span>／ 7 年经验 · 多次从零搭建</span></div><p>熟练 Java / Go，多次从 0 到 1 搭建<b>交易、库存、结算</b>核心服务，覆盖领域建模、并发控制、分库分表与全链路压测全生命周期。</p></div></div>
+    <div class="str"><span class="idx">02</span><div><div class="t">高并发与稳定性治理 <span>／ 大促场景实战</span></div><p>面向大促峰值流量设计<b>限流降级、异步削峰、热点账户分片</b>方案，通过容量评估与全链路压测保障核心链路稳定。</p></div></div>
+    <div class="str"><span class="idx">03</span><div><div class="t">微服务架构与数据一致性 <span>／ 分布式事务</span></div><p>基于 Spring Cloud / gRPC 拆分服务，落地 <b>TCC、事务消息与对账补偿</b>机制，保证跨服务数据最终一致。</p></div></div>
+    <div class="str"><span class="idx">04</span><div><div class="t">工程化与研发提效 <span>／ CI/CD · 质量内建</span></div><p>Docker、K8s、GitLab CI 支撑持续交付；用<b>单元测试、接口契约测试与自动化回归</b>把问题拦截在合入前，缩短发布周期。</p></div></div>
+    <div class="str"><span class="idx">05</span><div><div class="t">性能调优与团队管理 <span>／ 2 年技术 Owner</span></div><p>JVM 调优、慢 SQL 治理与缓存设计；2 年技术 Owner，负责需求评审、发版准入与跨团队验收，沉淀流程规范与知识库。</p></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">二</span><h2>技术能力</h2><span class="en">Tech Stack</span><span class="rule"></span></div>
+    <div class="skills">
+      <div class="skill"><span class="k">语言 / 框架</span><div class="chips"><span class="chip key">Java</span><span class="chip key">Go</span><span class="chip">Rust</span><span class="chip">Spring Boot</span><span class="chip">Gin</span><span class="chip">MyBatis</span></div></div>
+      <div class="skill"><span class="k">中间件 / 消息</span><div class="chips"><span class="chip key">Kafka</span><span class="chip">RocketMQ</span><span class="chip key">Redis</span><span class="chip">Nacos</span><span class="chip">ZooKeeper</span></div></div>
+      <div class="skill"><span class="k">存储 / 数据</span><div class="chips"><span class="chip key">MySQL</span><span class="chip">TiDB</span><span class="chip">Elasticsearch</span><span class="chip">MongoDB</span><span class="chip">ClickHouse</span></div></div>
+      <div class="skill"><span class="k">高并发 / 稳定性</span><div class="chips"><span class="chip key">限流降级</span><span class="chip key">异步削峰</span><span class="chip">分库分表</span><span class="chip">分布式事务</span><span class="chip">缓存设计</span></div></div>
+      <div class="skill"><span class="k">工程化 / CI</span><div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">GitLab CI</span><span class="chip">Jenkins</span><span class="chip">Prometheus</span><span class="chip">Grafana</span></div></div>
+      <div class="skill"><span class="k">质量 / 测试</span><div class="chips"><span class="chip key">JUnit</span><span class="chip">契约测试</span><span class="chip">接口自动化</span><span class="chip">性能压测</span><span class="chip">Arthas</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">三</span><h2>工作经历</h2><span class="en">Experience</span><span class="rule"></span></div>
+    <div class="job"><span class="jd">2024.03 – 2026.10</span><div><span class="co">云杉网络科技</span><span class="role">高级后端开发工程师</span><p>负责交易中台核心链路研发，主导库存与结算服务重构，支撑大促峰值流量。</p></div></div>
+    <div class="job"><span class="jd">2022.01 – 2024.02</span><div><span class="co">星河互联</span><span class="role">后端技术专家</span><p>统筹订单与履约系统，落地服务拆分、分库分表与分布式事务改造。</p></div></div>
+    <div class="job"><span class="jd">2020.07 – 2021.12</span><div><span class="co">普元数科</span><span class="role">后端开发工程师</span><p>维护数据中台服务与 SDK，交付离线任务调度与数据对账工具。</p></div></div>
+    <div class="job"><span class="jd">2019.07 – 2020.06</span><div><span class="co">博联信息技术</span><span class="role">后端开发工程师</span><p>开发内部运营后台与业务接口，对接容器平台实现服务自动化发布。</p></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">四</span><h2>关键成果</h2><span class="en">Impact in Numbers</span><span class="rule"></span></div>
+    <div class="metrics">
+      <div class="metric"><div class="v">40<small>%</small></div><div class="k">核心接口耗时下降</div><div class="s">缓存 + 索引重构，P99 由 820ms 降至 490ms</div></div>
+      <div class="metric"><div class="v">99.95<small>%</small></div><div class="k">大促链路可用性</div><div class="s">限流降级 + 热点分片，峰值 3 万 QPS 平稳承接</div></div>
+      <div class="metric"><div class="v">3<small>万 QPS</small></div><div class="k">峰值流量支撑</div><div class="s">异步削峰 + 容量评估，大促期间零故障</div></div>
+      <div class="metric"><div class="v">120<small>+</small></div><div class="k">接口自动化用例</div><div class="s">契约测试接入 CI，合入前自动拦截问题</div></div>
+      <div class="metric"><div class="v">60<small>%</small></div><div class="k">发布耗时降低</div><div class="s">容器化 + 灰度发布，日均发布 10+ 次</div></div>
+      <div class="metric"><div class="v">8<small>亿</small></div><div class="k">日数据处理量</div><div class="s">分库分表 + 离线对账，账务零差错</div></div>
+    </div>
+  </section>
+
+  <div class="foil"><span>陈嘉禾 · 高级后端开发工程师</span><span>1 / 3</span></div>
+</div>
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+  <section class="sec" style="margin-top:0;">
+    <div class="sec-h"><span class="no">五</span><h2>项目经验</h2><span class="en">Selected Projects · 01 – 02 / 06</span><span class="rule"></span></div>
+
+    <div class="proj">
+      <div class="ph"><span class="no">1</span><span class="pn">星云交易中台</span><span class="ps">电商核心交易系统</span><span class="role">高级后端开发工程师</span><span class="pd">2024.03 – 2026.10</span></div>
+      <dl class="spec">
+        <div><dt>简介</dt><dd>覆盖下单、库存、支付、结算全链路的电商核心交易系统</dd></div>
+        <div><dt>官网</dt><dd><a href="https://example.com">example.com</a><span class="sep">·</span><a href="https://docs.example.com">docs.example.com</a></dd></div>
+        <div><dt>核心模块</dt><dd>商品 · 订单 · 库存 · 支付 · 结算 · 对账</dd></div>
+        <div><dt>规模</dt><dd>日均订单 80 万 +，大促峰值 3 万 QPS</dd></div>
+      </dl>
+      <ul class="b">
+        <li><b>高并发容量设计：</b>设计 3 万 QPS 峰值压测模型，评估库存、线程池与 DB 连接水位，为扩缩容与大促准入提供数据依据。</li>
+        <li><b>库存一致性保障：</b>以 Redis 预扣 + DB 最终一致方案替代强锁，解决超卖与少卖，高峰窗口零库存资损。</li>
+        <li><b>分布式事务治理：</b>引入 TCC 与事务消息保证订单 / 支付 / 结算跨服务一致，异常自动补偿与对账追溯。</li>
+        <li><b>热点账户分片：</b>对商家账户与热门 SKU 做分片与本地缓存，热点写入耗时下降一个数量级。</li>
+        <li><b>全链路稳定性：</b>落地限流、熔断、降级与超时治理，建立大促预案与演练机制，核心链路可用性 99.95%。</li>
+        <li><b>服务拆分与建模：</b>按领域边界拆分交易服务，统一接口契约与错误码，降低跨团队协作成本。</li>
+        <li><b>研发提效：</b>Docker + K8s 标准化环境，GitLab CI 集成单测与契约测试，发布由周级提升到日均 10+ 次。</li>
+        <li><b>数据对账平台：</b>搭建订单 / 支付 / 账务自动对账，差异自动识别与追溯，财务核对由人工转自动。</li>
+      </ul>
+      <div class="res"><span class="tag">成果</span><ul class="res-list">
+        <li><b>核心接口提速 <span class="nb">40%</span>：</b>P99 由 <span class="nb">820ms</span> 降至 <span class="nb">490ms</span>，大促峰值 <span class="nb">3 万 QPS</span> 平稳承接。</li>
+        <li><b>系统稳定性保障：</b>核心链路可用性 <span class="nb">99.95%</span>，大促期间零故障。</li>
+        <li><b>研发提效：</b>发布耗时降低 <span class="nb">60%</span>，接口自动化用例 <span class="nb">120+</span> 接入 CI。</li>
+      </ul></div>
+    </div>
+
+    <div class="proj">
+      <div class="ph"><span class="no">2</span><span class="pn">云枢履约系统</span><span class="ps">订单履约与仓储调度</span><span class="role">后端技术专家</span><span class="pd">2022.01 – 2024.02</span></div>
+      <dl class="spec">
+        <div><dt>简介</dt><dd>覆盖订单拆分、仓储调度、物流跟踪的履约中台</dd></div>
+        <div><dt>官网</dt><dd><a href="https://example.org">example.org</a></dd></div>
+        <div><dt>核心模块</dt><dd>订单 · 拆单 · 调度 · 仓储 · 物流</dd></div>
+        <div><dt>技术栈</dt><dd>Java · RocketMQ · MySQL · Elasticsearch · Docker</dd></div>
+      </dl>
+      <ul class="b">
+        <li><b>履约链路建模：</b>设计可配置的拆单与调度规则，支撑多仓、多供应商组合履约。</li>
+        <li><b>异步调度机制：</b>以 RocketMQ 削峰填谷，解决大促订单堆积，履约时效显著改善。</li>
+        <li><b>分库分表落地：</b>按用户维度分片，支撑订单量增长，查询 P99 稳定在百毫秒级。</li>
+        <li><b>仓储对接：</b>统一多家 WMS 接口，抽象适配层，新仓接入周期由周级缩短至天级。</li>
+        <li><b>物流轨迹聚合：</b>聚合多家物流回传并归一化，对外提供统一查询接口。</li>
+        <li><b>异常补偿：</b>建立超时未履约、重复扣减等异常自动识别与补偿机制。</li>
+        <li><b>监控告警：</b>基于 Prometheus + Grafana 建立履约大盘，异常分钟级发现。</li>
+      </ul>
+      <div class="res"><span class="tag">成果</span><ul class="res-list">
+        <li><b>履约吞吐提升：</b>大促订单零积压，平均履约时效缩短 <span class="nb">35%</span>。</li>
+        <li><b>查询性能：</b>订单查询 P99 稳定在 <span class="nb">100ms</span> 内。</li>
+        <li><b>扩展效率：</b>新仓接入由周级缩短至 <span class="nb">2 天</span>。</li>
+        <li><b>可观测性：</b>核心指标覆盖率 <span class="nb">100%</span>，异常分钟级发现。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <div class="foil"><span>陈嘉禾 · 高级后端开发工程师</span><span>2 / 3</span></div>
+</div>
+<!-- ==================== PAGE 3 ==================== -->
+<div class="page">
+  <section class="sec" style="margin-top:0;">
+    <div class="sec-h"><span class="no">六</span><h2>项目经验（续）</h2><span class="en">Selected Projects · 03 – 06 / 06</span><span class="rule"></span></div>
+
+    <div class="proj lite">
+      <div class="ph"><span class="no">3</span><span class="pn">数据中台服务重构</span><span class="ps">数据服务与 SDK</span><span class="role">后端开发工程师</span><span class="pd">2020.07 – 2021.12</span></div>
+      <dl class="spec">
+        <div><dt>简介</dt><dd>负责数据服务性能优化、离线任务调度与 SDK 维护</dd></div>
+        <div><dt>技术栈</dt><dd>Java · Spring Boot · MySQL · Redis</dd></div>
+        <div><dt>职责</dt><dd>服务开发 · 数据构建 · 离线任务 · 数据对账</dd></div>
+      </dl>
+      <ul class="b">
+        <li><b>底层服务优化：</b>合入开源版本关键 PR，搭建分布式环境，完成数据服务重构与旧用例迁移。</li>
+        <li><b>离线工具交付：</b>交付离线数据构建能力与状态巡检脚本，按策略定期执行回归并产出报告。</li>
+      </ul>
+      <div class="res"><span class="tag">成果</span><ul class="res-list">
+        <li>完成数据服务重构与旧用例迁移，形成可持续迭代的自动化回归能力。</li>
+      </ul></div>
+    </div>
+
+    <div class="proj lite">
+      <div class="ph"><span class="no">4</span><span class="pn">营销活动平台</span><span class="ps">促销与活动配置</span><span class="role">后端开发工程师</span><span class="pd">2020.07 – 2021.12</span></div>
+      <dl class="spec">
+        <div><dt>简介</dt><dd>覆盖商品、运费、优惠券、活动线路的计价场景，原单机框架重构为高并发框架</dd></div>
+        <div><dt>原框架</dt><dd>Java 8 + Spring + Tomcat</dd></div>
+        <div><dt>重构框架</dt><dd>Java 17 + Spring Boot + Redis + 线程池 + 分库分表</dd></div>
+      </dl>
+      <ul class="b">
+        <li><b>前置数据：</b>通过服务层接口 + 修改 MySQL 数据 + 刷新 Redis 缓存完成商品、运费、活动启停配置。</li>
+        <li><b>并发执行：</b>按活动场景拆分任务，线程池 + 协程并发，按任务分配独立账户避免数据串扰。</li>
+        <li><b>报告与准入：</b>消息队列汇总结果生成报告，提供冒烟用例校验提测准入，上线前切换 UAT 执行全量。</li>
+      </ul>
+      <div class="res"><span class="tag">成果</span><ul class="res-list">
+        <li><b>执行效率提升 <span class="nb">45%</span>：</b>全量回归由 100 分钟缩短至 55 分钟。</li>
+        <li><b>可复用框架：</b>按开放封闭原则封装并提供模板，便于后续项目接入。</li>
+        <li><b>CI 集成：</b>新增耗时与日志记录，镜像集成至 K8s，新版本提交后自动启动回归。</li>
+      </ul></div>
+    </div>
+
+    <div class="proj lite">
+      <div class="ph"><span class="no">5</span><span class="pn">运营管理平台</span><span class="ps">内部运营后台</span><span class="role">后端开发工程师</span><span class="pd">2019.07 – 2020.06</span></div>
+      <dl class="spec">
+        <div><dt>简介</dt><dd>面向运营人员的管理平台，解决多业务系统配置分散、维护成本高的问题</dd></div>
+        <div><dt>核心模块</dt><dd>项目 · 配置 · 环境 · 任务 · 数据 · 报表 · 权限</dd></div>
+        <div><dt>技术架构</dt><dd>Java + Spring Boot + MyBatis + Vue + MySQL + Docker</dd></div>
+      </dl>
+      <ul class="b">
+        <li>基于 MyBatis 封装通用 CRUD 与分页插件，统一入参校验与出参格式，降低重复代码。</li>
+        <li>以配置驱动 + JSON 存储实现任务编排，解析配置后调度执行并落库运行结果与报表数据。</li>
+      </ul>
+      <div class="res"><span class="tag">成果</span><ul class="res-list">
+        <li><b>成效：</b>解决多业务系统配置分散问题，数据统计与批量执行对运营人员有实际帮助。</li>
+        <li><b>不足：</b>平台自身引入维护成本；受配置复杂度限制，未能开箱即用，其他模块推广度较低。</li>
+      </ul></div>
+    </div>
+
+    <div class="proj lite">
+      <div class="ph"><span class="no">6</span><span class="pn">支付网关对接</span><span class="ps">第三方支付集成</span><span class="role">后端开发工程师</span><span class="pd">2019.07 – 2020.06</span></div>
+      <dl class="spec">
+        <div><dt>简介</dt><dd>覆盖支付下单、查询、退款与对账主流程</dd></div>
+        <div><dt>技术架构</dt><dd>Java + Spring Boot + HTTP + 线程池</dd></div>
+      </dl>
+      <ul class="b">
+        <li>对照渠道文档设计接口用例并编写自动化脚本，采用 PO 模式隔离页面、元素与业务操作。</li>
+        <li>采用线程池并发执行，支持多环境并行验证与兼容性检查。</li>
+      </ul>
+      <div class="res"><span class="tag">成果</span><ul class="res-list">
+        <li><b>全流程覆盖：</b>在测试环境落地支付主流程自动化脚本，覆盖下单核心场景。</li>
+        <li><b>回归提效：</b>支持研发快速回归并自动出具报告。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">七</span><h2>教育背景</h2><span class="en">Education</span><span class="rule"></span></div>
+    <div class="edu"><span class="d">2015.09 – 2019.06</span><span class="s">星海大学</span><span class="m">软件工程（本科 · 全日制）</span></div>
+  </section>
+
+  <div class="foil"><span>陈嘉禾 · 高级后端开发工程师</span><span>3 / 3</span></div>
+</div>
+</main>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var avail=Math.min(document.documentElement.clientWidth,window.innerWidth||32767)-32;
+    var z=Math.max(.4,Math.min(1,avail/794));
+    stage.style.zoom=z<1?z:'';
+  }
+  window.addEventListener("resize",fit);
+  fit();
+})();
+</script>
+</body>
+</html>

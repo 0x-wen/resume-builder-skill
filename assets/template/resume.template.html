@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{DOC_TITLE}}</title>
+<!--
+  单文件简历，无外部依赖，双击即可打开。共 {{PAGE_COUNT}} 张 A4，每页内容固定，不会跨页截断。
+  本文件由 resume-builder-skill 渲染生成。请勿直接编辑；改 examples/*.data.json 后重新渲染。
+  导出 PDF：点「导出 PDF」→ 目标选「另存为 PDF」，纸张 A4，边距「无」，勾选「背景图形」。
+-->
+<style>
+@page { size: A4; margin: 0; }
+:root{
+  --accent:#0e7a86; --accent-ink:#0a5f69; --accent-line:rgba(14,122,134,.24); --accent-soft:#ecf5f5;
+  --ink:#1b2733; --ink2:#3a4753; --muted:#6a7782; --faint:#9ba7b0;
+  --line:#dfe5e9; --soft:#f3f6f7; --sec-bg:#e9edf0; --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{
+  margin:0;padding:26px 0 60px;background:#e9edef;color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+b{color:var(--ink);font-weight:600;}
+.toolbar{width:794px;max-width:calc(100% - 32px);margin:0 auto 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.toolbar .hint{margin-right:auto;font-size:12px;color:#5f6c76;}
+.btn{appearance:none;background:#fff;border:1px solid #c9d1d6;color:var(--ink);padding:6px 18px;border-radius:3px;font-family:inherit;font-size:12.5px;cursor:pointer;}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink);}
+
+/* ---------- 纸张 ---------- */
+.page{
+  width:210mm;height:296mm;margin:0 auto 18px;padding:7mm 12mm 5mm;
+  background:#fff;box-shadow:0 1px 4px rgba(20,30,40,.12);
+  position:relative;display:flex;flex-direction:column;
+}
+.foil{margin-top:auto;padding-top:6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:10px;color:var(--faint);letter-spacing:.06em;}
+
+/* ---------- 报头：左右结构 ---------- */
+.mast{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;padding-bottom:7px;border-bottom:2px solid var(--ink);}
+.mast-l .name-row{display:flex;align-items:baseline;gap:16px;}
+.name{font-size:36px;line-height:1;font-weight:700;letter-spacing:.12em;margin:0;}
+.name-en{font-size:11px;font-weight:500;letter-spacing:.3em;color:var(--faint);}
+.title{font-size:16px;font-weight:600;color:var(--accent);letter-spacing:.03em;margin:6px 0 0;}
+.sum{font-size:11.5px;line-height:1.5;color:var(--ink2);margin:4px 0 0;}
+.facts{list-style:none;margin:3px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:3px;font-size:11px;color:var(--ink2);text-align:right;}
+.facts li{display:flex;gap:8px;align-items:baseline;justify-content:flex-end;white-space:nowrap;}
+.facts .k{font-size:10.5px;color:var(--faint);letter-spacing:.06em;}
+.facts a{color:var(--accent-ink);text-decoration:none;border-bottom:1px dotted var(--accent-line);}
+
+/* ---------- 定位 ---------- */
+.pos{display:grid;grid-template-columns:auto 1fr;gap:14px;margin-top:8px;padding:7px 15px;background:var(--accent-soft);border-left:3px solid var(--accent);}
+.pos .k{font-size:13px;font-weight:700;color:var(--accent-ink);white-space:nowrap;line-height:1.55;}
+.pos .lead{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.55;}
+.pos .lead b{color:var(--accent-ink);}
+.pos .sub{margin:2px 0 0;font-size:11.3px;line-height:1.5;color:var(--ink2);}
+
+/* ---------- 区块 ---------- */
+.sec{margin-top:8px;}
+.sec-h{display:flex;align-items:baseline;gap:9px;margin-bottom:6px;padding:4px 10px;background:var(--sec-bg);border-left:3px solid var(--accent);}
+.sec-h .no{font-size:13.5px;font-weight:700;color:var(--accent-ink);white-space:nowrap;}
+.sec-h h2{font-size:15px;font-weight:700;letter-spacing:.06em;margin:0;line-height:1.3;}
+.sec-h .en{font-size:10px;font-weight:500;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
+.sec-h .rule{flex:1;height:1px;background:var(--accent-line);align-self:center;}
+
+/* ---------- 核心优势：上下单列 ---------- */
+.str{display:grid;grid-template-columns:24px 1fr;gap:7px;padding:1px 0;}
+.str+.str{border-top:1px solid var(--soft);}
+.str .idx{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);line-height:1.5;}
+.str .t{display:block;font-size:12.6px;font-weight:700;line-height:1.45;}
+.str .t span{color:var(--muted);font-weight:400;font-size:11.5px;}
+.str p{display:block;margin:1px 0 0;font-size:11.8px;line-height:1.45;color:var(--ink2);}
+.str p b{color:var(--ink);}
+
+/* ---------- 技术能力：紧凑 ---------- */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:3px 22px;}
+.skill{display:grid;grid-template-columns:66px 1fr;gap:8px;align-items:start;padding:1px 0;}
+.skill .k{font-size:11.5px;font-weight:600;padding-top:2px;color:var(--ink);}
+.chips{display:flex;flex-wrap:wrap;gap:3px;}
+.chip{font-size:11px;line-height:1.3;color:var(--ink2);background:var(--soft);border-radius:2px;padding:2px 5px;white-space:nowrap;}
+.chip.key{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;}
+
+/* ---------- 工作经历：简短 ---------- */
+.job{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:1px 0;}
+.job+.job{border-top:1px solid var(--soft);}
+.job .jd{font-family:var(--mono);font-size:10.5px;color:var(--muted);padding-top:2px;white-space:nowrap;}
+.job .co{font-size:12.8px;font-weight:700;}
+.job .role{font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:2px;padding:0 6px;margin-left:7px;white-space:nowrap;}
+.job p{margin:1px 0 0;font-size:12px;line-height:1.45;color:var(--ink2);}
+
+/* ---------- 关键成果：数字格 ---------- */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.metric{background:var(--soft);border-top:2px solid var(--accent);padding:2px 9px 3px;}
+.metric .v{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1;letter-spacing:-.04em;}
+.metric .v small{font-size:12px;font-weight:600;color:var(--accent);margin-left:2px;letter-spacing:0;}
+.metric .k{font-size:11.5px;font-weight:600;margin-top:2px;}
+.metric .s{font-size:10px;line-height:1.35;color:var(--muted);margin-top:1px;}
+
+/* ---------- 项目卡片 ---------- */
+.proj{border:1px solid var(--line);border-radius:5px;padding:9px 14px;margin-top:10px;}
+.proj:first-of-type{margin-top:0;}
+.ph{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.ph .no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);}
+.pn{font-size:15px;font-weight:700;}
+.ps{font-size:12.5px;color:var(--muted);}
+.ph .role{font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:2px;padding:0 6px;white-space:nowrap;}
+.ph .pd{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap;}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;margin:6px 0 0;}
+.spec>div{display:grid;grid-template-columns:50px 1fr;gap:7px;font-size:11.5px;line-height:1.45;}
+.spec .wide{grid-column:1/-1;}
+.spec dt{color:var(--faint);font-size:11px;padding-top:1px;}
+.spec dd{margin:0;color:var(--ink2);}
+.spec a{color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--faint);}
+ul.b{list-style:none;margin:7px 0 0;padding:0;}
+ul.b li{position:relative;padding-left:14px;font-size:12.3px;line-height:1.46;color:var(--ink2);}
+ul.b li+li{margin-top:1px;}
+ul.b li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--accent);}
+ul.b b{color:var(--ink);font-weight:600;}
+.res{display:grid;grid-template-columns:38px 1fr;gap:8px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);}
+.res .tag{font-size:11px;font-weight:700;color:var(--accent-ink);padding-top:2px;white-space:nowrap;}
+.res p{margin:0;font-size:11.6px;line-height:1.5;color:var(--ink2);}
+/* 成果：✓ 排列式 */
+.res-list{list-style:none;margin:0;padding:0;}
+.res-list li{position:relative;padding-left:15px;font-size:11.7px;line-height:1.5;color:var(--ink2);}
+.res-list li+li{margin-top:2px;}
+.res-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700;font-size:11px;}
+.res-list b{color:var(--ink);font-weight:600;}
+.nb{font-family:var(--mono);font-weight:600;color:var(--accent-ink);font-size:.96em;}
+.sep{color:var(--faint);margin:0 5px;}
+.proj.lite{padding:6px 11px;margin-top:6px;}
+.proj.lite ul.b{margin-top:5px;}
+.proj.lite ul.b li{font-size:12px;line-height:1.42;}
+.proj.lite ul.b li+li{margin-top:1px;}
+.proj.lite .res{margin-top:5px;padding-top:4px;}
+.proj.lite .res-list li{font-size:11.4px;line-height:1.42;}
+.proj.lite .res-list li+li{margin-top:1px;}
+.proj.lite .res p{font-size:11.5px;}
+.edu{display:flex;align-items:baseline;gap:12px;padding:3px 0;font-size:13px;}
+.edu .d{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;}
+.edu .s{font-weight:700;}
+.edu .m{color:var(--ink2);font-size:12.5px;}
+
+@media print{
+  html,body{background:#fff;}
+  body{padding:0;}
+  .toolbar{display:none !important;}
+  #stage{zoom:1 !important;}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always;}
+  .page:last-child{break-after:auto;page-break-after:auto;}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="hint">共 {{PAGE_COUNT}} 页 A4。导出 PDF：目标选「另存为 PDF」，纸张 A4，边距「无」，勾选「背景图形」。</span>
+  <button class="btn" onclick="window.print()">导出 PDF</button>
+</div>
+
+<main id="stage">
+{{PAGES_HTML}}
+</main>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var avail=Math.min(document.documentElement.clientWidth,window.innerWidth||32767)-32;
+    var z=Math.max(.4,Math.min(1,avail/794));
+    stage.style.zoom=z<1?z:'';
+  }
+  window.addEventListener("resize",fit);
+  fit();
+})();
+</script>
+</body>
+</html>

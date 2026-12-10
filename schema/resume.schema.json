@@ -1,0 +1,209 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resume Builder Data",
+  "description": "resume-builder-skill 的输入数据格式。所有内容由用户提供或从原始简历抽取，禁止编造数字与事实。",
+  "type": "object",
+  "required": ["meta", "header", "positioning", "pages"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "文档级元信息。page_count 由渲染器按 pages 自动计算并覆盖。",
+      "required": ["doc_title", "footer_left"],
+      "properties": {
+        "doc_title": { "type": "string", "description": "HTML <title>，如「李四 · 后端开发工程师 · 简历」" },
+        "footer_left": { "type": "string", "description": "页脚左侧文字，如「李四 · 后端开发工程师」" }
+      }
+    },
+    "header": {
+      "type": "object",
+      "description": "第一页报头（左右结构）。",
+      "required": ["name", "title", "facts"],
+      "properties": {
+        "name": { "type": "string" },
+        "name_en": { "type": "string", "description": "姓名拼音/英文，可为空" },
+        "title": { "type": "string", "description": "职位标题，如「高级后端开发工程师 · 高并发系统」" },
+        "summary": { "type": "string", "description": "一句话概述，支持 <b> 加粗" },
+        "facts": {
+          "type": "array",
+          "description": "右上角联系方式纵列，如电话/邮箱/GitHub/城市/信息",
+          "items": {
+            "type": "object",
+            "required": ["k", "v"],
+            "properties": {
+              "k": { "type": "string", "description": "标签，如「邮箱」" },
+              "v": { "type": "string", "description": "显示值" },
+              "href": { "type": "string", "description": "可选链接地址；有则渲染为可点击链接" }
+            }
+          }
+        }
+      }
+    },
+    "positioning": {
+      "type": "object",
+      "description": "定位框（浅青底）。",
+      "required": ["lead"],
+      "properties": {
+        "label": { "type": "string", "default": "定位" },
+        "lead": { "type": "string", "description": "加粗主标语，支持 <b>" },
+        "sub": { "type": "string", "description": "浅色要点行，用 <span class=\"sep\">·</span> 分隔" }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "description": "核心优势条目。每条渲染为 01/02... 编号 + 标题 + 说明。",
+      "items": {
+        "type": "object",
+        "required": ["title", "body"],
+        "properties": {
+          "title": { "type": "string", "description": "标题，可含 <span> 附加说明" },
+          "body": { "type": "string", "description": "说明，支持 <b>" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "description": "技术能力，两列网格。每项一行标签 + 标签 chip。",
+      "items": {
+        "type": "object",
+        "required": ["k", "chips"],
+        "properties": {
+          "k": { "type": "string", "description": "行标签，如「接口自动化」" },
+          "chips": {
+            "type": "array",
+            "description": "标签列表",
+            "items": {
+              "type": "object",
+              "required": ["t"],
+              "properties": {
+                "t": { "type": "string", "description": "标签文字" },
+                "key": { "type": "boolean", "description": "是否高亮（青底），用于强调核心技术" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "description": "工作经历简表（第一页）。",
+      "items": {
+        "type": "object",
+        "required": ["date", "company", "role", "desc"],
+        "properties": {
+          "date": { "type": "string", "description": "如「2022.05 – 2022.11」" },
+          "company": { "type": "string" },
+          "role": { "type": "string" },
+          "desc": { "type": "string", "description": "一行概括" }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "description": "关键成果数字格，3 列网格。每项一大数字 + 说明。建议 3/6/9 个以填满网格。",
+      "items": {
+        "type": "object",
+        "required": ["v", "k"],
+        "properties": {
+          "v": { "type": "string", "description": "主数字，如「60」「2000」" },
+          "unit": { "type": "string", "description": "单位，如「%」「tx/块」「+」" },
+          "k": { "type": "string", "description": "指标名，如「全量回归提速」" },
+          "s": { "type": "string", "description": "小字说明（难度+价值）" }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "description": "项目卡片列表。前 N 个详写，其余 lite。N 由 pages[].project_mode 决定。",
+      "items": {
+        "type": "object",
+        "required": ["no", "name", "role", "date"],
+        "properties": {
+          "no": { "type": "integer", "description": "项目序号，从 1 开始" },
+          "name": { "type": "string" },
+          "subtitle": { "type": "string", "description": "项目副标题，如「电商核心交易系统」" },
+          "role": { "type": "string" },
+          "date": { "type": "string" },
+          "specs": {
+            "type": "array",
+            "description": "规格行（简介/官网/核心模块/技术栈等），2 列网格",
+            "items": {
+              "type": "object",
+              "required": ["k", "v"],
+              "properties": {
+                "k": { "type": "string", "description": "标签，如「官网」" },
+                "v": { "type": "string", "description": "值，支持 <a href=\"...\"> 链接与 <span class=\"sep\">·</span>" }
+              }
+            }
+          },
+          "bullets": {
+            "type": "array",
+            "description": "工作内容要点。每条支持 <b>引导词：</b>。建议用能力导向措辞（解决什么风险/建立什么机制），不要平铺功能。",
+            "items": { "type": "string" }
+          },
+          "results": {
+            "type": "array",
+            "description": "成果，✓ 排列式。用 <b> 引导词 + <span class=\"nb\">数字</span>。",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "description": "教育背景，通常放在最后一页。",
+      "items": {
+        "type": "object",
+        "required": ["date", "school", "major"],
+        "properties": {
+          "date": { "type": "string" },
+          "school": { "type": "string" },
+          "major": { "type": "string", "description": "专业与学历，如「软件工程（本科 · 全日制）」；非全/全日制等性质建议写明" }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "description": "分页布局。每个元素是一张 A4 页面，按数组顺序渲染。page_count 自动等于数组长度。",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sections"],
+        "properties": {
+          "sections": {
+            "type": "array",
+            "description": "该页的区块列表，按顺序渲染。每项 type 决定渲染方式。",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["header", "positioning", "strengths", "skills", "jobs", "metrics", "projects", "education"],
+                  "description": "区块类型"
+                },
+                "no": { "type": "string", "description": "区块中文大编号，如「一」「二」" },
+                "title": { "type": "string", "description": "区块标题，如「核心优势」" },
+                "en": { "type": "string", "description": "英文小标题，如「Core Strengths」" },
+                "project_indices": {
+                  "type": "array",
+                  "description": "当 type=projects 时，指定本页渲染哪些项目（0-based 索引）",
+                  "items": { "type": "integer" }
+                },
+                "project_mode": {
+                  "type": "string",
+                  "enum": ["full", "lite"],
+                  "default": "full",
+                  "description": "当 type=projects 时，卡片样式：full 详写 / lite 精简"
+                },
+                "style": {
+                  "type": "string",
+                  "description": "可选行内样式，如「margin-top:0;」用于页面首个区块"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
