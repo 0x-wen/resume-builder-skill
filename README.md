@@ -25,46 +25,63 @@
 - **数据驱动**：内容在 JSON 里，HTML 由脚本生成，改内容不手写 HTML。
 - **导出必检**：自动检查页数、A4、页面溢出，不通过不交付。
 
-## 快速开始
+## 安装：一条命令
 
-### 1. 准备环境
-
-- Python 3.8+（**只用标准库，无需 pip install**）
-- Chrome 或 Chromium（导出 PDF / DOM 探针用）
-- 可选：poppler（`brew install poppler`），用于深度检查
-
-### 2. 渲染示例
+用 [`skills` CLI](https://www.skills.sh/docs/cli) 一键安装，无需手动复制文件：
 
 ```bash
-git clone <your-repo-url> resume-builder-skill
-cd resume-builder-skill
-python3 scripts/render.py examples/demo.data.json -o examples/demo/resume.html
+npx skills add 0x-wen/resume-builder-skill -g -y
 ```
 
-打开 `examples/demo/resume.html`，点右上角「导出 PDF」即可。
-
-### 3. 生成你的简历
-
-复制示例数据，改成你自己的内容：
-
-```bash
-cp examples/demo.data.json my-resume.data.json
-# 编辑 my-resume.data.json：替换成你的真实经历
-python3 scripts/render.py my.data.json -o 张三-简历.html
-python3 scripts/qa.py 张三-简历.html --pdf 张三-简历.pdf --strict --screenshot preview
-```
-
-数据格式见 `schema/resume.schema.json`，字段说明见示例文件注释。
-
-## 在 AI 编程助手里使用
-
-把这个仓库作为 Skill 安装（WorkBuddy 放到 `~/.workbuddy/skills/resume-builder/`），然后直接对话：
+这就装好了。它是给 AI 编程助手用的 Skill——装完后，直接在你的 AI 助手里对话即可：
 
 - "根据这份简历 PDF 生成 HTML 简历，内容全部保留"
 - "把我的项目经历改成能力导向的表述，重新渲染并检查分页"
 - "工作经历里云杉网络改成 2024.03 开始，其他不动"
 
-AI 会读 `SKILL.md` 按强制流程处理：抽取事实 → 打磨文案 → 配置分页 → 渲染 → QA。
+AI 会读取 `SKILL.md`，按强制流程自动完成：抽取事实 → 打磨文案 → 配置分页 → 渲染 → QA。你只需要提供原始简历、确认内容，最后在浏览器里点「导出 PDF」。
+
+<details>
+<summary><b>安装到本地指定工具 / 指定项目</b>（可选）</summary>
+
+```bash
+# 只装到某个 AI 工具（claude-code / codex / cursor …）
+npx skills add 0x-wen/resume-builder-skill -g -y -a claude-code
+
+# 装到当前项目（团队共享），而非全局
+npx skills add 0x-wen/resume-builder-skill -y
+
+# 先看仓库里有哪些 Skill，不安装
+npx skills add 0x-wen/resume-builder-skill --list
+```
+
+</details>
+
+<details>
+<summary><b>手动安装与命令行渲染</b>（非技术人员可不看）</summary>
+
+不想用 `skills` CLI，也可以直接克隆后自己跑脚本。需要 Python 3.8+（只用标准库，无需 `pip install`）、Chrome/Chromium（导出 PDF 用）。
+
+```bash
+git clone https://github.com/0x-wen/resume-builder-skill.git
+cd resume-builder-skill
+
+# 渲染示例
+python3 scripts/render.py examples/demo.data.json -o resume.html
+
+# 用自己的数据：复制示例 JSON，改成你的真实经历
+cp examples/demo.data.json my-resume.data.json
+python3 scripts/render.py my-resume.data.json -o 张三-简历.html
+python3 scripts/qa.py 张三-简历.html --pdf 张三-简历.pdf --strict --screenshot preview
+```
+
+数据格式见 `schema/resume.schema.json`，字段说明见示例文件注释。
+
+可选：深度检查需要 poppler（`brew install poppler`），用于 `pdftotext` / `pdftoppm` 校验。
+
+</details>
+
+> **不用装任何东西也能看效果**：直接打开 [示例 HTML](examples/demo/resume.html) 或 [示例 PDF](examples/demo/resume.pdf)。
 
 ## 数据格式速览
 
@@ -74,9 +91,9 @@ AI 会读 `SKILL.md` 按强制流程处理：抽取事实 → 打磨文案 → �
   "header": { "name": "...", "title": "...", "facts": [ { "k":"邮箱", "v":"..." } ] },
   "positioning": { "lead": "...", "sub": "..." },
   "strengths": [ { "title": "...", "body": "..." } ],
-  "skills":    [ { "k": "接口自动化", "chips": [ { "t":"Pytest", "key":true } ] } ],
+  "skills":    [ { "k": "语言 / 框架", "chips": [ { "t":"Java", "key":true } ] } ],
   "jobs":      [ { "date":"...", "company":"...", "role":"...", "desc":"..." } ],
-  "metrics":   [ { "v":"60", "unit":"%", "k":"全量回归提速", "s":"..." } ],
+  "metrics":   [ { "v":"40", "unit":"%", "k":"核心接口耗时下降", "s":"..." } ],
   "projects":  [ { "no":1, "name":"...", "specs":[...], "bullets":[...], "results":[...] } ],
   "education": [ { "date":"...", "school":"...", "major":"..." } ],
   "pages":     [ { "sections":[ { "type":"header" }, { "type":"strengths", "no":"一", "title":"核心优势", "en":"Core Strengths" } ] } ]

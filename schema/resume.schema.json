@@ -67,7 +67,7 @@
         "type": "object",
         "required": ["k", "chips"],
         "properties": {
-          "k": { "type": "string", "description": "行标签，如「接口自动化」" },
+          "k": { "type": "string", "description": "行标签，如「语言 / 框架」" },
           "chips": {
             "type": "array",
             "description": "标签列表",
@@ -106,7 +106,7 @@
         "properties": {
           "v": { "type": "string", "description": "主数字，如「60」「2000」" },
           "unit": { "type": "string", "description": "单位，如「%」「tx/块」「+」" },
-          "k": { "type": "string", "description": "指标名，如「全量回归提速」" },
+          "k": { "type": "string", "description": "指标名，如「核心接口耗时下降」" },
           "s": { "type": "string", "description": "小字说明（难度+价值）" }
         }
       }
