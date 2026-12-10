@@ -13,9 +13,9 @@ A skill for AI coding assistants (Claude Code, Cursor, Codex, WorkBuddy, …). H
 
 ## Preview
 
-![Resume sample](examples/demo/resume-preview.png)
+![Resume sample](examples/en/resume-preview.png)
 
-Live sample: [HTML](examples/demo/resume.html) · [exported PDF](examples/demo/resume.pdf)
+Live sample: [HTML](examples/en/resume.html) · [exported PDF](examples/en/resume.pdf). Chinese edition of the same resume: [HTML](examples/demo/resume.html) · [PDF](examples/demo/resume.pdf).
 
 The sample data is entirely fictional. Visual system: a single teal accent, numbered section bars, highlighted skill chips, a big-number impact grid, and ✓-style impact lists. Tinted backgrounds are reserved for the profile box, chips and metric cells — everything else stays quiet.
 

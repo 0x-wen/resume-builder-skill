@@ -97,6 +97,10 @@ PROBE_SCRIPT = r"""
       contentBottom: Math.round(maxBottom - pageRect.top),
       foilTop: foilRect ? Math.round(foilRect.top - pageRect.top) : null,
       overflowPx: foilRect ? Math.round(maxBottom - foilRect.top) : null,
+      // The footer is pushed out of the paper when content exceeds the fixed
+      // page box, so comparing content against the footer alone can report 0.
+      // Measure against the page box itself as well.
+      boxOverflowPx: Math.max(0, page.scrollHeight - page.clientHeight),
       pageHeight: Math.round(pageRect.height)
     });
   });
@@ -240,8 +244,12 @@ def main() -> int:
     if pages is None:
         report.add("no page overflow", False, probe_evidence)
     else:
-        overflows = [p for p in pages if (p.get("overflowPx") or 0) > 0]
-        detail = ", ".join(f"p{p['page']}:{p['overflowPx']}px" for p in pages)
+        def bad(p: dict) -> bool:
+            return (p.get("overflowPx") or 0) > 0 or (p.get("boxOverflowPx") or 0) > 1
+        overflows = [p for p in pages if bad(p)]
+        detail = ", ".join(
+            f"p{p['page']}:{p['overflowPx']}px/box{p.get('boxOverflowPx', 0)}px" for p in pages
+        )
         report.add("no page overflow", not overflows,
                    f"overflows={len(overflows)} [{detail}]")
         # Also assert the probed page count matches expectations.

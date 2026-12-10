@@ -1,0 +1,519 @@
+{
+  "meta": {
+    "doc_title": "Jiahe Chen · Senior Backend Engineer · Resume",
+    "footer_left": "Jiahe Chen · Senior Backend Engineer",
+    "lang": "en"
+  },
+  "header": {
+    "name": "Jiahe Chen",
+    "title": "Senior Backend Engineer · High-Concurrency Systems",
+    "summary": "7 years backend · 5 years delivery + 2 years architecture ownership",
+    "facts": [
+      {
+        "k": "Email",
+        "v": "demo@example.com"
+      },
+      {
+        "k": "Phone",
+        "v": "+86 139 0000 0000"
+      },
+      {
+        "k": "GitHub",
+        "v": "github.com/demo",
+        "href": "https://github.com/demo"
+      },
+      {
+        "k": "Location",
+        "v": "Hangzhou · available now"
+      }
+    ]
+  },
+  "positioning": {
+    "lead": "I <b>own the stability of high-concurrency trading systems end to end</b> — from architecture design to capacity governance.",
+    "sub": "7 years backend <span class=\"sep\">·</span> Java / Go <span class=\"sep\">·</span> trading, inventory & settlement built in-house <span class=\"sep\">·</span> microservices & reliability"
+  },
+  "strengths": [
+    {
+      "title": "Backend Engineering & 0→1 Delivery <span>· 7 years · multiple greenfield builds</span>",
+      "body": "Java / Go, building <b>trading, inventory and settlement</b> services from scratch — domain modelling, concurrency control, sharding and load testing."
+    },
+    {
+      "title": "High-Concurrency & Reliability <span>· peak-season production</span>",
+      "body": "Designed <b>rate limiting, graceful degradation, async peak shaving and hot-account sharding</b> for peak traffic; secured critical paths with capacity assessment and load testing."
+    },
+    {
+      "title": "Microservices & Data Consistency <span>· distributed transactions</span>",
+      "body": "Split services with Spring Cloud / gRPC and implemented <b>TCC, transactional messaging and reconciliation compensation</b> for eventual consistency across services."
+    },
+    {
+      "title": "Engineering Excellence & Release Speed <span>· CI/CD · quality built in</span>",
+      "body": "Docker, Kubernetes and GitLab CI for continuous delivery; <b>unit, contract and automated regression tests</b> block defects before merge."
+    },
+    {
+      "title": "Performance Tuning & Tech Leadership <span>· 2 years as tech owner</span>",
+      "body": "JVM tuning, slow-query remediation and cache design; 2 years as tech owner covering requirement review, release gating and cross-team acceptance, plus process and knowledge-base docs."
+    }
+  ],
+  "skills": [
+    {
+      "k": "Languages",
+      "chips": [
+        {
+          "t": "Java",
+          "key": true
+        },
+        {
+          "t": "Go",
+          "key": true
+        },
+        {
+          "t": "Rust"
+        },
+        {
+          "t": "Spring Boot"
+        },
+        {
+          "t": "Gin"
+        },
+        {
+          "t": "MyBatis"
+        }
+      ]
+    },
+    {
+      "k": "Middleware",
+      "chips": [
+        {
+          "t": "Kafka",
+          "key": true
+        },
+        {
+          "t": "RocketMQ"
+        },
+        {
+          "t": "Redis",
+          "key": true
+        },
+        {
+          "t": "Nacos"
+        },
+        {
+          "t": "ZooKeeper"
+        }
+      ]
+    },
+    {
+      "k": "Data / Storage",
+      "chips": [
+        {
+          "t": "MySQL",
+          "key": true
+        },
+        {
+          "t": "TiDB"
+        },
+        {
+          "t": "Elasticsearch"
+        },
+        {
+          "t": "MongoDB"
+        }
+      ]
+    },
+    {
+      "k": "Reliability",
+      "chips": [
+        {
+          "t": "Rate Limiting",
+          "key": true
+        },
+        {
+          "t": "Async Shaving",
+          "key": true
+        },
+        {
+          "t": "Sharding"
+        },
+        {
+          "t": "Distributed Tx"
+        },
+        {
+          "t": "Caching"
+        }
+      ]
+    },
+    {
+      "k": "CI / DevOps",
+      "chips": [
+        {
+          "t": "Docker"
+        },
+        {
+          "t": "Kubernetes"
+        },
+        {
+          "t": "GitLab CI"
+        },
+        {
+          "t": "Prometheus"
+        },
+        {
+          "t": "Grafana"
+        }
+      ]
+    },
+    {
+      "k": "Quality",
+      "chips": [
+        {
+          "t": "JUnit",
+          "key": true
+        },
+        {
+          "t": "Contract Tests"
+        },
+        {
+          "t": "API Automation"
+        },
+        {
+          "t": "Load Testing"
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "date": "2024.03 – 2026.10",
+      "company": "Yunshan Networks",
+      "role": "Senior Backend Engineer",
+      "desc": "Owns core trading services; led inventory and settlement refactor."
+    },
+    {
+      "date": "2022.01 – 2024.02",
+      "company": "Xinghe Internet",
+      "role": "Backend Specialist",
+      "desc": "Owned order and fulfillment systems; led service split and sharding."
+    },
+    {
+      "date": "2020.07 – 2021.12",
+      "company": "Puyuan Data",
+      "role": "Backend Engineer",
+      "desc": "Maintained data-platform services and SDKs; shipped offline reconciliation tooling."
+    },
+    {
+      "date": "2019.07 – 2020.06",
+      "company": "Bolian Info",
+      "role": "Backend Engineer",
+      "desc": "Built internal ops console and business APIs; automated service releases."
+    }
+  ],
+  "metrics": [
+    {
+      "v": "40",
+      "unit": "%",
+      "k": "Faster core APIs",
+      "s": "Cache + index rework, P99 820→490ms"
+    },
+    {
+      "v": "99.95",
+      "unit": "%",
+      "k": "Peak-season availability",
+      "s": "Rate limiting + sharding at 30k QPS"
+    },
+    {
+      "v": "30",
+      "unit": "k QPS",
+      "k": "Peak traffic handled",
+      "s": "Async peak shaving + capacity planning"
+    },
+    {
+      "v": "120",
+      "unit": "+",
+      "k": "API automation cases",
+      "s": "Contract tests in CI, pre-merge gating"
+    },
+    {
+      "v": "60",
+      "unit": "%",
+      "k": "Faster releases",
+      "s": "Containerized canary, 10+ releases per day"
+    },
+    {
+      "v": "800",
+      "unit": "M/day",
+      "k": "Records processed",
+      "s": "Sharding + reconciliation, zero ledger errors"
+    }
+  ],
+  "projects": [
+    {
+      "no": 1,
+      "name": "Nebula Trading Platform",
+      "subtitle": "Core transaction system",
+      "role": "Senior Backend Engineer",
+      "date": "2024.03 – 2026.10",
+      "specs": [
+        {
+          "k": "About",
+          "v": "The core transaction system behind ordering, inventory, payment and settlement"
+        },
+        {
+          "k": "Website",
+          "v": "<a href=\"https://example.com\">example.com</a><span class=\"sep\">·</span><a href=\"https://docs.example.com\">docs.example.com</a>"
+        },
+        {
+          "k": "Core Modules",
+          "v": "Catalog · Order · Inventory · Payment · Settlement · Reconciliation"
+        },
+        {
+          "k": "Scale",
+          "v": "800k orders per day, 30k QPS at peak season"
+        }
+      ],
+      "bullets": [
+        "<b>Capacity design:</b> built a 30k QPS load-test model and measured inventory, thread-pool and DB-connection headroom to drive scaling and peak-season go/no-go decisions.",
+        "<b>Inventory consistency:</b> replaced hard locks with Redis pre-deduction plus DB eventual consistency, eliminating oversell and undersell with zero inventory loss.",
+        "<b>Distributed transactions:</b> introduced TCC and transactional messaging so order, payment and settlement stay consistent, with automatic compensation and reconciliation tracing.",
+        "<b>Hot-account sharding:</b> sharded merchant accounts and popular SKUs with local caching, cutting hot-write latency by an order of magnitude.",
+        "<b>Full-link reliability:</b> implemented rate limiting, circuit breaking, degradation and timeout governance; built peak-season playbooks and drills to 99.95% availability.",
+        "<b>Service decomposition:</b> split transaction services along domain boundaries and unified API contracts and error codes across teams.",
+        "<b>Delivery speed:</b> standardized environments with Docker + K8s, wired unit and contract tests into GitLab CI, moving releases from weekly to 10+ per day.",
+        "<b>Reconciliation platform:</b> automated order, payment and ledger reconciliation with automatic diff detection and tracing, replacing manual finance checks."
+      ],
+      "results": [
+        "<b>Core APIs <span class=\"nb\">40%</span> faster:</b> P99 down from <span class=\"nb\">820ms</span> to <span class=\"nb\">490ms</span>, absorbing <span class=\"nb\">30k QPS</span> at peak.",
+        "<b>Reliability:</b> <span class=\"nb\">99.95%</span> availability on critical paths, zero incidents during peak season.",
+        "<b>Delivery:</b> release time down <span class=\"nb\">60%</span>, with <span class=\"nb\">120+</span> API automation cases wired into CI."
+      ]
+    },
+    {
+      "no": 2,
+      "name": "Yunshu Fulfillment",
+      "subtitle": "Order fulfillment & warehousing",
+      "role": "Backend Specialist",
+      "date": "2022.01 – 2024.02",
+      "specs": [
+        {
+          "k": "About",
+          "v": "Fulfillment platform covering order splitting, warehouse scheduling and shipment tracking"
+        },
+        {
+          "k": "Website",
+          "v": "<a href=\"https://example.org\">example.org</a>"
+        },
+        {
+          "k": "Core Modules",
+          "v": "Order · Split · Scheduling · Warehouse · Logistics"
+        },
+        {
+          "k": "Tech Stack",
+          "v": "Java · RocketMQ · MySQL · Elasticsearch · Docker"
+        }
+      ],
+      "bullets": [
+        "<b>Fulfillment modelling:</b> designed configurable order-splitting and scheduling rules to support multi-warehouse and multi-supplier fulfillment.",
+        "<b>Async scheduling:</b> used RocketMQ to absorb peak order bursts, clearing the backlog and sharply improving fulfillment lead time.",
+        "<b>Sharding rollout:</b> sharded by user dimension to keep order queries at a stable hundred-millisecond P99 as volume grew.",
+        "<b>Warehouse integration:</b> unified multiple WMS APIs behind an adapter layer, cutting new-warehouse onboarding from weeks to days.",
+        "<b>Tracking aggregation:</b> aggregated and normalized carrier tracking callbacks behind a single query API.",
+        "<b>Compensation:</b> automated detection and compensation for unfulfilled-timeout and double-deduction anomalies.",
+        "<b>Observability:</b> built fulfillment dashboards on Prometheus + Grafana, surfacing anomalies within minutes."
+      ],
+      "results": [
+        "<b>Throughput:</b> zero order backlog at peak, average fulfillment lead time down <span class=\"nb\">35%</span>.",
+        "<b>Query latency:</b> order queries held under <span class=\"nb\">100ms</span> P99.",
+        "<b>Onboarding:</b> new-warehouse integration cut from weeks to <span class=\"nb\">2 days</span>.",
+        "<b>Visibility:</b> <span class=\"nb\">100%</span> coverage of core metrics, anomalies found within minutes."
+      ]
+    },
+    {
+      "no": 3,
+      "name": "Data Platform Refactor",
+      "subtitle": "Data services and SDK",
+      "role": "Backend Engineer",
+      "date": "2020.07 – 2021.12",
+      "specs": [
+        {
+          "k": "About",
+          "v": "Service tuning, offline job scheduling, SDK maintenance"
+        },
+        {
+          "k": "Stack",
+          "v": "Java · Spring Boot · MySQL · Redis"
+        },
+        {
+          "k": "Scope",
+          "v": "Service development · data building · offline jobs · reconciliation"
+        }
+      ],
+      "bullets": [
+        "<b>Core service rework:</b> landed key upstream PRs, built a distributed environment and refactored the data service with migration of legacy test cases.",
+        "<b>Offline tooling:</b> delivered offline data-building and status-inspection scripts that run scheduled regressions and produce reports."
+      ],
+      "results": [
+        "Refactored the data service and migrated legacy cases, leaving a regression suite the team can keep iterating on."
+      ]
+    },
+    {
+      "no": 4,
+      "name": "Campaign Pricing Engine",
+      "subtitle": "Promotions and campaign configuration",
+      "role": "Backend Engineer",
+      "date": "2020.07 – 2021.12",
+      "specs": [
+        {
+          "k": "About",
+          "v": "Pricing for catalog, shipping and campaigns; single-node framework rewritten for concurrency"
+        },
+        {
+          "k": "Legacy",
+          "v": "Java 8 + Spring + Tomcat"
+        },
+        {
+          "k": "Refactor",
+          "v": "Java 17 + Spring Boot + Redis + thread pools + sharding"
+        }
+      ],
+      "bullets": [
+        "<b>Fixture setup:</b> configured catalog, shipping and campaign toggles through service APIs, MySQL updates and Redis cache refresh.",
+        "<b>Concurrency:</b> split work by campaign scenario, ran thread pools in parallel with dedicated accounts per task to avoid data interference.",
+        "<b>Reporting & gating:</b> aggregated results through a message queue into reports, with smoke cases as the entry gate and a full run on UAT before release."
+      ],
+      "results": [
+        "<b><span class=\"nb\">45%</span> faster execution:</b> full regression cut from 100 to 55 minutes.",
+        "<b>Reusable framework:</b> open-closed design with templates for later projects.",
+        "<b>CI integration:</b> timing and logging added, image deployed to K8s, regression triggered on every commit."
+      ]
+    },
+    {
+      "no": 5,
+      "name": "Operations Console",
+      "subtitle": "Internal operations platform",
+      "role": "Backend Engineer",
+      "date": "2019.07 – 2020.06",
+      "specs": [
+        {
+          "k": "About",
+          "v": "Console for ops staff, consolidating scattered configuration"
+        },
+        {
+          "k": "Modules",
+          "v": "Projects · Config · Environments · Tasks · Data · Reports · Access"
+        },
+        {
+          "k": "Stack",
+          "v": "Java + Spring Boot + MyBatis + Vue + MySQL + Docker"
+        }
+      ],
+      "bullets": [
+        "Abstracted generic CRUD and pagination on MyBatis, unifying request validation and response shape to cut boilerplate.",
+        "Built config-driven task orchestration with JSON storage, executing schedules and persisting run results and report data."
+      ],
+      "results": [
+        "<b>Outcome:</b> consolidated scattered configuration; data statistics and batch execution genuinely helped the operations team.",
+        "<b>Limitation:</b> the platform carried its own maintenance cost and never became turnkey, so adoption stayed limited."
+      ]
+    },
+    {
+      "no": 6,
+      "name": "Payment Gateway Integration",
+      "subtitle": "Third-party payment onboarding",
+      "role": "Backend Engineer",
+      "date": "2019.07 – 2020.06",
+      "specs": [
+        {
+          "k": "About",
+          "v": "Payment order, query, refund and reconciliation"
+        },
+        {
+          "k": "Stack",
+          "v": "Java + Spring Boot + HTTP + thread pools"
+        }
+      ],
+      "bullets": [
+        "Designed API cases from carrier documentation and automated them with a page-object structure separating elements from business flow.",
+        "Ran cases concurrently on a thread pool to validate multiple environments in parallel."
+      ],
+      "results": [
+        "<b>Flow coverage:</b> automated the core payment flow end to end in the test environment.",
+        "<b>Faster regression:</b> engineers could re-run checks and get a report without manual work."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "date": "2015.09 – 2019.06",
+      "school": "Xinghai University",
+      "major": "Software Engineering (BSc · Full-time)"
+    }
+  ],
+  "pages": [
+    {
+      "sections": [
+        {
+          "type": "header"
+        },
+        {
+          "type": "positioning"
+        },
+        {
+          "type": "strengths",
+          "no": "01",
+          "title": "Core Strengths"
+        },
+        {
+          "type": "skills",
+          "no": "02",
+          "title": "Tech Stack"
+        },
+        {
+          "type": "jobs",
+          "no": "03",
+          "title": "Experience"
+        },
+        {
+          "type": "metrics",
+          "no": "04",
+          "title": "Impact in Numbers"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "projects",
+          "no": "05",
+          "title": "Selected Projects",
+          "project_indices": [
+            0,
+            1
+          ],
+          "project_mode": "full",
+          "style": "margin-top:0;"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "projects",
+          "no": "06",
+          "title": "More Projects",
+          "project_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "project_mode": "lite",
+          "style": "margin-top:0;"
+        },
+        {
+          "type": "education",
+          "no": "07",
+          "title": "Education"
+        }
+      ]
+    }
+  ]
+}

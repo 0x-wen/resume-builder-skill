@@ -15,7 +15,7 @@
 
 ![简历示例](examples/demo/resume-preview.png)
 
-示例：[HTML](examples/demo/resume.html) · [导出后的 PDF](examples/demo/resume.pdf)
+示例：[HTML](examples/demo/resume.html) · [导出后的 PDF](examples/demo/resume.pdf)。同一份简历的英文版：[HTML](examples/en/resume.html) · [PDF](examples/en/resume.pdf)。
 
 示例数据全部为虚构内容。视觉特点：青色单一强调色 · 编号章节条 · 技能标签高亮 · 大数字成果格 · ✓ 成果列表。浅色底只用在定位框、标签和指标格，整体克制不花哨。
 

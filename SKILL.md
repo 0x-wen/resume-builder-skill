@@ -36,8 +36,11 @@ resume-builder-skill/
 │   ├── pagination.md                 # 分页与溢出处理经验
 │   └── troubleshooting.md            # 常见失败模式
 └── examples/
-    ├── demo.data.json                # 示例数据（个人信息已脱敏）
-    └── demo/resume.html + resume.pdf # 渲染示例
+    ├── demo.data.json                # 示例数据（个人信息已脱敏，中文）
+    ├── demo/resume.html + resume.pdf # 渲染示例（中文）
+    └── en/                           # 同一份简历的英文示例（meta.lang = "en"）
+        ├── demo.data.json
+        └── resume.html + resume.pdf + resume-preview.png
 ```
 
 ## 强制工作流（每次都做，不可跳过）
@@ -92,7 +95,9 @@ python3 scripts/render.py resume.data.json -o 张三-简历.html
 python3 scripts/qa.py 张三-简历.html --pdf 张三-简历.pdf --strict --screenshot preview
 ```
 
-检查项：页数 == 期望、A4 纸张、**每页无内容溢出**（DOM 探针测最深内容底部 vs 页脚）、字体、无占位符残留。
+检查项：页数 == 期望、A4 纸张、**每页无内容溢出**（DOM 探针同时测「最深内容底部 vs 页脚」与「内容高度 vs 纸张框」）、字体、无占位符残留。
+
+两个溢出信号都要清零：`overflowPx > 0` 表示内容顶到/压过页脚；`boxOverflowPx > 0` 表示内容已超出纸张框（此时页脚被挤出纸外，页脚本身可能被裁掉）。
 
 - 若 `no page overflow` 失败（某页 `overflowPx > 0`）：按 `references/pagination.md` 收紧该页间距，重新渲染、重新 QA。
 - 不要因为溢出就删内容或缩字号到 12px 以下。

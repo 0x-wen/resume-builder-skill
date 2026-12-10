@@ -35,7 +35,19 @@ Linux 常见路径：`/usr/bin/google-chrome`、`/usr/bin/chromium`。
 
 ## 标签/对勾重叠
 
-`.res` 标签列宽（38px）小于标签文字宽度时会重叠。保持标签两字（"成果"），把"成效/不足"这类信息放进列表条目，不要加长标签。
+`.res` 标签列宽（`minmax(38px,auto)`）在标签过长时会自动放宽，中文两字标签仍保持 38px。仍要避免把"成效与不足"这类四字标签塞进 38px 列——两字（"成果"）最稳，其余信息放进列表条目。
+
+## 英文内容导致某页溢出
+
+英文同等信息量通常比中文更占横向宽度，容易多出一两行。处理顺序：
+
+1. 先看 `.skill` / `.spec` / `.res` 的标签列——英文标签（"Core Modules"、"Languages / Frameworks"）比中文长，模板已用 `minmax(最小宽, auto)` 自适应；若标签仍在换行，优先**缩短标签本身**（"Languages" 而非 "Languages / Frameworks"）。
+2. 再压 `.metric .s`、`.job p`、`.spec dd` 这类说明句，让它们落在一行。
+3. 最后才动正文要点，且只删冗余措辞，不删事实。
+
+## 页脚被挤出纸张（QA 却报 0）
+
+`.page` 是固定高度的 flex 列。内容超高时页脚会被 `margin-top:auto` 顶出纸外，此时"内容底部 vs 页脚顶部"恒为 0，旧版探针会漏判。现版本同时测 `boxOverflowPx`（内容高度 vs 纸张框），模板也用 `.page > *{flex-shrink:0}` 禁止子块被压缩——两个信号任一 > 0 都算溢出。
 
 ## QA 脚本报告 placeholder leftovers
 
