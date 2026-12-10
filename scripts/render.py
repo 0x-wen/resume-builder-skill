@@ -19,6 +19,34 @@ def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=False)
 
 
+# UI strings baked into the HTML shell (toolbar + section labels).
+# Selected by data.meta.lang ("zh" default, "en" supported); any key can be
+# overridden one by one through data.meta.ui.
+UI = {
+    "zh": {
+        "html_lang": "zh-CN",
+        "hint": "共 {pages} 页 A4。导出 PDF：目标选「另存为 PDF」，纸张 A4，边距「无」，勾选「背景图形」。",
+        "export": "导出 PDF",
+        "result_tag": "成果",
+        "positioning_label": "定位",
+    },
+    "en": {
+        "html_lang": "en",
+        "hint": "{pages} A4 pages. To export: Print → Destination “Save as PDF”, Paper A4, Margins “None”, Background graphics on.",
+        "export": "Export PDF",
+        "result_tag": "Impact",
+        "positioning_label": "Profile",
+    },
+}
+
+
+def ui_strings(meta: dict) -> dict:
+    lang = str(meta.get("lang") or "zh").lower()
+    strings = dict(UI["en" if lang.startswith("en") else "zh"])
+    strings.update({k: v for k, v in (meta.get("ui") or {}).items() if v})
+    return strings
+
+
 def raw(value: object) -> str:
     """Pass through user-authored inline markup (<b>, <span>, <a>) as-is."""
     return str(value if value is not None else "")
@@ -63,8 +91,8 @@ def render_header(data: dict) -> str:
   </header>'''
 
 
-def render_positioning(pos: dict) -> str:
-    label = pos.get("label", "定位")
+def render_positioning(pos: dict, ui: dict) -> str:
+    label = pos.get("label") or ui["positioning_label"]
     lead = pos.get("lead", "")
     sub = pos.get("sub", "")
     sub_html = f'\n      <p class="sub">{sub}</p>' if sub else ""
@@ -128,7 +156,7 @@ def render_metrics(items: list, no: str, title: str, en: str, style: str) -> str
     return section_header(no, title, en, style) + f'\n    <div class="metrics">\n{rows}\n    </div>\n  </section>'
 
 
-def render_project(p: dict, mode: str) -> str:
+def render_project(p: dict, mode: str, ui: dict) -> str:
     lite = " lite" if mode == "lite" else ""
     specs = "\n".join(
         f'        <div><dt>{s["k"]}</dt><dd>{s["v"]}</dd></div>' for s in p.get("specs", [])
@@ -137,8 +165,9 @@ def render_project(p: dict, mode: str) -> str:
     bullets = "\n".join(f'        <li>{b}</li>' for b in p.get("bullets", []))
     bullet_html = f'\n      <ul class="b">\n{bullets}\n      </ul>' if bullets else ""
     results = "\n".join(f'        <li>{r}</li>' for r in p.get("results", []))
+    result_tag = esc(p.get("result_label") or ui["result_tag"])
     result_html = (
-        f'\n      <div class="res"><span class="tag">成果</span><ul class="res-list">\n{results}\n      </ul></div>'
+        f'\n      <div class="res"><span class="tag">{result_tag}</span><ul class="res-list">\n{results}\n      </ul></div>'
         if results
         else ""
     )
@@ -148,7 +177,7 @@ def render_project(p: dict, mode: str) -> str:
     </div>'''
 
 
-def render_projects(data: dict, section: dict) -> str:
+def render_projects(data: dict, section: dict, ui: dict) -> str:
     mode = section.get("project_mode", "full")
     indices = section.get("project_indices")
     projects = data.get("projects", [])
@@ -156,7 +185,7 @@ def render_projects(data: dict, section: dict) -> str:
         chosen = projects
     else:
         chosen = [projects[i] for i in indices if 0 <= i < len(projects)]
-    body = "\n\n".join(render_project(p, mode) for p in chosen)
+    body = "\n\n".join(render_project(p, mode, ui) for p in chosen)
     head = section_header(
         section.get("no", ""),
         section.get("title", ""),
@@ -180,7 +209,7 @@ def render_education(data: dict, section: dict) -> str:
     return head + "\n" + rows + "\n  </section>"
 
 
-def render_section(data: dict, section: dict) -> str:
+def render_section(data: dict, section: dict, ui: dict) -> str:
     t = section.get("type")
     no = section.get("no", "")
     title = section.get("title", "")
@@ -189,7 +218,7 @@ def render_section(data: dict, section: dict) -> str:
     if t == "header":
         return render_header(data)
     if t == "positioning":
-        return render_positioning(data.get("positioning", {}))
+        return render_positioning(data.get("positioning", {}), ui)
     if t == "strengths":
         return render_strengths(data.get("strengths", []), no, title, en, style)
     if t == "skills":
@@ -199,7 +228,7 @@ def render_section(data: dict, section: dict) -> str:
     if t == "metrics":
         return render_metrics(data.get("metrics", []), no, title, en, style)
     if t == "projects":
-        return render_projects(data, section)
+        return render_projects(data, section, ui)
     if t == "education":
         return render_education(data, section)
     raise ValueError(f"Unknown section type: {t!r}")
@@ -208,9 +237,11 @@ def render_section(data: dict, section: dict) -> str:
 def render(data: dict, template: str) -> str:
     pages_html = []
     page_count = len(data["pages"])
-    footer_left = esc(data["meta"]["footer_left"])
+    meta = data["meta"]
+    ui = ui_strings(meta)
+    footer_left = esc(meta["footer_left"])
     for idx, page in enumerate(data["pages"], start=1):
-        sections = "\n\n".join(render_section(data, s) for s in page["sections"])
+        sections = "\n\n".join(render_section(data, s, ui) for s in page["sections"])
         pages_html.append(
             f'<!-- ==================== PAGE {idx} ==================== -->\n'
             f'<div class="page">\n{sections}\n\n'
@@ -218,8 +249,11 @@ def render(data: dict, template: str) -> str:
             f'</div>'
         )
     replacements = {
-        "{{DOC_TITLE}}": esc(data["meta"]["doc_title"]),
+        "{{DOC_TITLE}}": esc(meta["doc_title"]),
         "{{PAGE_COUNT}}": str(page_count),
+        "{{HTML_LANG}}": esc(ui["html_lang"]),
+        "{{UI_HINT}}": esc(ui["hint"]).replace("{pages}", str(page_count)),
+        "{{UI_EXPORT}}": esc(ui["export"]),
         "{{PAGES_HTML}}": "\n".join(pages_html),
     }
     out = template

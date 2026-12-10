@@ -11,7 +11,23 @@
       "required": ["doc_title", "footer_left"],
       "properties": {
         "doc_title": { "type": "string", "description": "HTML <title>，如「李四 · 后端开发工程师 · 简历」" },
-        "footer_left": { "type": "string", "description": "页脚左侧文字，如「李四 · 后端开发工程师」" }
+        "footer_left": { "type": "string", "description": "页脚左侧文字，如「李四 · 后端开发工程师」" },
+        "lang": {
+          "type": "string",
+          "enum": ["zh", "en"],
+          "description": "界面语言，默认 zh。设为 en 时工具栏提示、导出按钮、成果标签、定位标签自动切换为英文"
+        },
+        "ui": {
+          "type": "object",
+          "description": "逐项覆盖界面文案（可选）。可用键：html_lang / hint / export / result_tag / positioning_label",
+          "properties": {
+            "html_lang": { "type": "string", "description": "<html lang> 属性值" },
+            "hint": { "type": "string", "description": "工具栏提示，{pages} 会被替换为实际页数" },
+            "export": { "type": "string", "description": "导出按钮文字" },
+            "result_tag": { "type": "string", "description": "项目成果区左侧标签，如「成果」/「Impact」" },
+            "positioning_label": { "type": "string", "description": "定位区左侧标签，如「定位」/「Profile」" }
+          }
+        }
       }
     },
     "header": {
@@ -144,6 +160,10 @@
             "type": "array",
             "description": "成果，✓ 排列式。用 <b> 引导词 + <span class=\"nb\">数字</span>。",
             "items": { "type": "string" }
+          },
+          "result_label": {
+            "type": "string",
+            "description": "可选。覆盖该项目成果区左侧标签（默认取 meta.lang 对应的「成果」/「Impact」），如「成效」/「Outcome」"
           }
         }
       }

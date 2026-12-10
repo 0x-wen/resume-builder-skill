@@ -1,6 +1,6 @@
 ---
 name: resume-builder
-description: 从用户提供的原始简历（DOCX/PDF/HTML/粘贴文本）生成单文件 HTML 简历，可直接在浏览器导出 A4 PDF。特色是「青色章节条 + 中文编号 + 技能标签 + 数字成果格 + ✓成果列表」的视觉风格，默认 3 页、内容完整保真优先。触发词：生成简历、做简历、简历改版、把简历做成网页、导出PDF简历、resume/CV HTML。当用户要求「好看的简历」「单文件HTML简历」「可导出PDF」时务必使用。
+description: 从用户提供的原始简历（DOCX/PDF/HTML/粘贴文本）生成单文件 HTML 简历，可直接在浏览器导出 A4 PDF。特色是「青色章节条 + 中文编号 + 技能标签 + 数字成果格 + ✓成果列表」的视觉风格，默认 3 页、内容完整保真优先。触发词：生成简历、做简历、简历改版、把简历做成网页、导出PDF简历、resume/CV HTML。当用户要求「好看的简历」「单文件HTML简历」「可导出PDF」时务必使用。Turn a raw resume (DOCX/PDF/pasted text) into a content-faithful single-file A4 HTML resume with one-click PDF export; supports English UI labels via meta.lang = "en".
 ---
 
 # Resume Builder（单文件 HTML 简历）
@@ -22,7 +22,8 @@ description: 从用户提供的原始简历（DOCX/PDF/HTML/粘贴文本）生�
 ```
 resume-builder-skill/
 ├── SKILL.md                          # 本文件
-├── README.md                         # 用户说明（GitHub 首页）
+├── README.md                         # 用户说明（英文，GitHub 默认展示）
+├── README.zh-CN.md                   # 用户说明（中文）
 ├── LICENSE                           # MIT
 ├── schema/resume.schema.json         # 数据格式规范
 ├── assets/template/resume.template.html  # HTML 模板（含 {{TOKEN}} 占位符）
@@ -55,6 +56,7 @@ resume-builder-skill/
   - 项目经历 → `projects`（前几个 `full` 详写，其余 `lite`）
   - 教育 → `education`（本科非全/专科全日制等学历性质建议写明）
 - 向用户展示抽取的数据清单再继续，让用户确认有没有遗漏。
+- **简历语言与界面文案**：内容用什么语言由数据决定；界面文案（工具栏提示、导出按钮、成果标签、定位标签）由 `meta.lang` 决定——默认 `zh`，简历为英文时设 `"lang": "en"`（标签变 `Impact` / `Profile`，按钮变 `Export PDF`）。个别文案可用 `meta.ui` 覆盖，单个项目的成果标签可用 `result_label` 覆盖。
 
 ### 第 2 步：打磨文案（内容层，不写 HTML）
 
